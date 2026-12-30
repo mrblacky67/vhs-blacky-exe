@@ -2,9 +2,13 @@
 
 Drop a video in, get a worn VHS tape out. One Windows file, no install, no upload: everything runs on your own graphics card.
 
-![VHS Blacky with a video open](docs/app.png)
-
 **[Download vhs-blacky.exe](https://github.com/mrblacky67/vhs-blacky-exe/releases/latest/download/vhs-blacky.exe)** (1.4 MB)
+
+The teaser, with sound. **It flashes hard.**
+
+https://github.com/user-attachments/assets/465e54d5-4059-4ec4-bf22-af270766305f
+
+![VHS Blacky with a video open](docs/app.png)
 
 ## What it does
 
