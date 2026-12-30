@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VHS Blacky</title>
+<style>
+:root{--body:#c6c0b4;--body2:#b7b0a3;--edge:#8f887b;--ink:#1b1916;--soft:#4c473f;--hole:#161512;--lcd:#a9c33c;--lcd2:#8dab2b;--lcdink:#1f290a;--red:#d5241b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--body);color:var(--ink);font:500 15px/1.4 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+main{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 296px;grid-template-rows:minmax(0,1fr) auto;gap:0 22px;padding:18px 20px 16px}
+
+/* the screen in its frame */
+.set{grid-row:1;display:flex;flex-direction:column;min-height:0}
+.frame{flex:1;min-height:0;background:var(--hole);border-radius:14px 14px 54px 14px;padding:22px 26px 26px 74px;position:relative;box-shadow:inset 0 3px 0 #0008,inset 0 -2px 0 #fff2,0 2px 0 #fff6}
+.glass{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+#view{display:block;max-width:100%;max-height:100%;border-radius:3px;background:#000}
+.lamp{position:absolute;left:26px;top:30px;width:22px;text-align:center;font-size:11px;color:#b9b2a4}
+.lamp i{display:block;width:14px;height:14px;margin:0 auto 7px;border-radius:50%;background:#4a1512}
+.lamp.on i{background:var(--red);box-shadow:0 0 12px 2px #e5342a99}
+#drop{position:absolute;inset:0;cursor:pointer;border-radius:3px}
+#drop:focus-visible{outline:3px solid var(--lcd);outline-offset:-3px}
+.has #drop{display:none}
+.over .frame{box-shadow:inset 0 0 0 4px var(--lcd)}
+
+/* what it says and what it does */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:14px}
+#lcd{flex:1 1 250px;min-width:250px;height:54px;background:linear-gradient(var(--lcd2),var(--lcd) 40%);border-radius:5px;box-shadow:inset 0 2px 4px #0006,0 1px 0 #fff8;position:relative;overflow:hidden}
+#lcd canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.key{min-height:44px;padding:0 13px;border:0;border-radius:6px;background:#e0dbd0;box-shadow:inset 0 -3px 0 #a9a294,inset 0 1px 0 #fff,0 1px 2px #0004;cursor:pointer;white-space:nowrap}
+.key:hover{background:#ebe7de}.key:active,.key.down{box-shadow:inset 0 2px 3px #0004;transform:translateY(1px)}
+.key:disabled{opacity:.45;cursor:default}
+.key.main{background:var(--red);color:#fff;box-shadow:inset 0 -3px 0 #8e130d,inset 0 1px 0 #ff8a80,0 1px 2px #0004}.key.main:hover{background:#e2342a}
+:is(.key,.seg button,.shot,input):focus-visible{outline:3px solid #1d4fd8;outline-offset:2px}
+
+/* shots */
+.shots{grid-column:1/-1;grid-row:2;margin-top:14px;min-height:94px}
+.strip{display:flex;gap:3px;height:60px;position:relative}
+.shot{flex:1 1 0;padding:0;border:0;border-radius:3px;background:#0005 center/cover no-repeat;position:relative;cursor:pointer;overflow:hidden}
+.shot::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:var(--c)}
+.shot.fast::after{background:repeating-linear-gradient(90deg,#d5241b 0 6px,#f4d21f 6px 12px,#23a04a 12px 18px,#2357d8 18px 24px)}
+.shot.off::after{background:#0006}.shot.off{filter:grayscale(1) brightness(.75)}
+.shot.sel{box-shadow:0 0 0 3px var(--ink)}
+#head{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--red);pointer-events:none;border-radius:2px}
+.about{display:flex;gap:10px;align-items:center;min-height:34px;margin-top:8px;color:var(--soft)}
+.about .key{min-height:32px;padding:0 12px;font-size:14px}
+.empty .strip{background:var(--body2);border-radius:4px}
+
+/* settings */
+.panel{grid-row:1;overflow:auto;padding:2px 2px 6px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between}.lang button{min-height:26px;padding:0 9px;font-size:13px}
+h1{margin:0;font-size:29px;line-height:1;font-weight:700;letter-spacing:-.01em}
+.row label,.row>span{display:flex;justify-content:space-between;margin-bottom:3px}.row output{color:var(--soft)}
+input[type=range]{appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#6d675b;box-shadow:inset 0 2px 2px #0006,0 1px 0 #fff8}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:28px;margin-top:-10px;border-radius:4px;background:linear-gradient(90deg,#e9e5dc 45%,#7a7367 45% 55%,#e9e5dc 55%);box-shadow:0 1px 3px #0007,inset 0 -2px 0 #b5ae9f}
+.seg{display:flex;background:#6d675b;border-radius:6px;padding:3px;gap:3px;box-shadow:inset 0 2px 2px #0005}
+.seg button{flex:1;min-height:36px;border:0;border-radius:4px;background:none;color:#f1ede3;cursor:pointer}.seg button[aria-pressed=true]{background:#e9e5dc;color:var(--ink)}
+.two{display:flex;gap:10px}.two .key{flex:1;padding:0 8px}
+.note{margin:auto 0 0;font-size:13px;color:var(--soft)}
+@media(max-width:820px){body{overflow:auto}main{height:auto;display:block}.frame{height:62vh}.panel{margin-top:20px}.bar{flex-wrap:wrap}#lcd{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.key:active{transform:none}}
+</style>
+</head>
+<body class="empty">
+<main>
+  <section class="set">
+    <div class="frame">
+      <div class="lamp" id="lamp"><i></i><span data-t="on">nyala</span></div>
+      <div class="glass"><canvas id="view" width="960" height="720"></canvas><label id="drop" tabindex="0" role="button" aria-label="Pilih video"></label></div>
+    </div>
+    <div class="bar">
+      <div id="lcd" role="status" aria-live="polite"><canvas></canvas></div>
+      <button class="key" id="open" data-t="open">Buka video</button>
+      <button class="key" id="play" disabled>Putar</button>
+      <button class="key" id="mute" disabled>Suara nyala</button>
+      <button class="key" id="compare" data-t="compare" disabled>Tahan: aslinya</button>
+      <button class="key main" id="save" data-t="save" disabled>Simpan</button>
+    </div>
+  </section>
+  <aside class="panel">
+    <div class="top"><h1>VHS Blacky</h1><div class="seg lang" id="lang"><button value="id" aria-label="Bahasa Indonesia">ID</button><button value="en" aria-label="English">EN</button></div></div>
+    <div class="row"><label for="color"><span data-t="color">Warna layar</span> <output></output></label><input type="range" id="color" min="0" max="100" value="50"></div>
+    <div class="row"><label for="rainbow"><span data-t="rainbow">Pelangi</span> <output></output></label><input type="range" id="rainbow" min="0" max="100" value="100"></div>
+    <div class="row"><label for="bend"><span data-t="bend">Sobekan</span> <output></output></label><input type="range" id="bend" min="0" max="150" value="100"></div>
+    <div class="row"><label for="shake"><span data-t="shake">Geteran</span> <output></output></label><input type="range" id="shake" min="0" max="300" value="100"></div>
+    <div class="row"><label for="bright"><span data-t="bright">Terang</span> <output></output></label><input type="range" id="bright" min="50" max="150" value="100"></div>
+    <div class="row"><span data-t="fast">Bagian cepet</span><div class="seg" id="fast"><button value="0" data-t="none">Nggak ada</button><button value="1" data-t="one">Satu</button><button value="2" data-t="two">Dua</button></div></div>
+    <div class="row"><span data-t="black">Layar hitam</span><div class="seg" id="black"><button value="1" data-t="lit">Nyala redup</button><button value="0" data-t="dead">Tetap hitam</button></div></div>
+    <div class="two"><button class="key" id="again" data-t="again" disabled>Acak ulang</button><button class="key" id="reset" data-t="reset">Balikin</button></div>
+    <p class="note" data-t="note">Kedipannya kuat. Kasih peringatan flash kalau hasilnya mau diupload.</p>
+  </aside>
+  <section class="shots"><div class="strip" id="strip"></div><div class="about" id="about"></div></section>
+</main>
+<input type="file" id="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden>
+<video id="video" playsinline loop hidden></video>
+<script src="tape-data.js"></script>
+<script src="tape-gl.js"></script>
+<script src="mp4.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[package]
+name = "vhs-blacky"
+version = "1.0.0"
+edition = "2021"
+description = "Turns a video into a worn VHS tape, on the graphics card"
+
+[dependencies]
+wry = "0.58"
+winit = "0.30"
+rfd = "0.15"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true
+panic = "abort"
