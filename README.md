@@ -4,7 +4,7 @@ Drop a video in, get a worn VHS tape out. One Windows file, no install, no uploa
 
 ![VHS Blacky with a video open](docs/app.png)
 
-**[Download vhs-blacky.exe](https://github.com/mrblacky67/vhs-blacky-exe/raw/main/dist/vhs-blacky.exe)** (1.4 MB)
+**[Download vhs-blacky.exe](https://github.com/mrblacky67/vhs-blacky-exe/releases/latest/download/vhs-blacky.exe)** (1.4 MB)
 
 ## What it does
 
